@@ -1,0 +1,5 @@
+{%- assign ga_id = site.ga_measurement_id | default: '' | strip -%}
+{%- if ga_id != '' %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id | uri_escape }}"></script>
+  <script src="{{ '/assets/js/ga-init.js' | relative_url }}" data-ga-id="{{ ga_id | escape }}"></script>
+{%- endif -%}

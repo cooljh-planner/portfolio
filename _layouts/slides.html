@@ -11,7 +11,8 @@
     보안: 이 페이지에서는 사이트 자신의 스크립트 파일(slides.js, assets/vendor/)만 실행되게 합니다.
     글 본문·소개글에 들어 있는 스크립트나 onclick 같은 속성, javascript: 링크는 슬라이드 안에서 실행되지 않습니다.
   {%- endcomment %}
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'">
+  {%- assign ga_id = site.ga_measurement_id | default: '' | strip -%}
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'{% if ga_id != '' %} https://www.googletagmanager.com{% endif %}; object-src 'none'; base-uri 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex">
@@ -20,6 +21,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/slides.css' | relative_url }}">
   <noscript><style>.js-only { display: none; }</style></noscript>
+  {%- include analytics.html %}
 </head>
 <body class="layout-slides">
   <header class="sl-bar" role="banner">
