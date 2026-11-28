@@ -13,6 +13,7 @@ default_layout_type: image-top        # 글에 layout_type 을 안 적었을 때
 default_category: "포스트"             # 글에 category 를 안 적었을 때 쓸 기본 카테고리
 category_order: ["프로젝트", "인사이트", "회고", "포스트"]   # 목록 카테고리 탭 표시 우선순위
 default_pdf: true                     # 글에 pdf 키를 안 적었을 때의 기본 슬라이드 PDF 포함 여부
+ga_measurement_id: "G-RHYEFRK72Y"     # Google Analytics 4 측정 ID (비워 두면 추적 스크립트를 출력하지 않음)
 # -----------------------------------------------------------
 
 # ▼ 아래는 건드리지 않는 것을 권장합니다 ----------------------
