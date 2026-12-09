@@ -1,5 +1,27 @@
 {%- assign ga_id = site.ga_measurement_id | default: '' | strip -%}
-{%- if ga_id != '' %}
+{%- if ga_id != '' -%}
+  {%- assign ga_layout = page.layout | default: 'page' | strip -%}
+  {%- if page.url == '/404.html' -%}
+    {%- assign ga_layout = '404' -%}
+  {%- endif -%}
+  {%- assign ga_post_cat = '' -%}
+  {%- assign ga_post_title = '' -%}
+  {%- assign ga_post_pinned = '' -%}
+  {%- if ga_layout == 'post' -%}
+    {%- include post-data.html post=page -%}
+    {%- assign ga_post_cat = post_category | default: '' | strip -%}
+    {%- assign ga_post_title = post_title | default: '' | strip -%}
+    {%- if page.pinned == true or page.pinned == 'true' -%}
+      {%- assign ga_post_pinned = 'true' -%}
+    {%- else -%}
+      {%- assign ga_post_pinned = 'false' -%}
+    {%- endif -%}
+  {%- endif %}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id | uri_escape }}"></script>
-  <script src="{{ '/assets/js/ga-init.js' | relative_url }}" data-ga-id="{{ ga_id | escape }}"></script>
+  <script src="{{ '/assets/js/ga-init.js' | relative_url }}"
+          data-ga-id="{{ ga_id | escape }}"
+          data-page-layout="{{ ga_layout | escape }}"{% if ga_post_cat != '' %}
+          data-post-category="{{ ga_post_cat | escape }}"{% endif %}{% if ga_post_title != '' %}
+          data-post-title="{{ ga_post_title | escape }}"{% endif %}{% if ga_post_pinned != '' %}
+          data-post-pinned="{{ ga_post_pinned }}"{% endif %}></script>
 {%- endif -%}

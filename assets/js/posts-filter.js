@@ -68,17 +68,31 @@
 
     catBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.category = btn.getAttribute('data-cat') || 'all';
+        var nextCat = btn.getAttribute('data-cat') || 'all';
+        if (nextCat === state.category) return;
+        state.category = nextCat;
         apply(true);
+        if (window.portfolioTrack) {
+          window.portfolioTrack('portfolio_filter', {
+            filter_type: 'category',
+            filter_value: state.category
+          });
+        }
       });
     });
 
     viewBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var v = btn.getAttribute('data-view-btn');
-        if (v === 'card' || v === 'list') {
+        if ((v === 'card' || v === 'list') && v !== state.view) {
           state.view = v;
           apply(true);
+          if (window.portfolioTrack) {
+            window.portfolioTrack('portfolio_filter', {
+              filter_type: 'view',
+              filter_value: state.view
+            });
+          }
         }
       });
     });

@@ -16,6 +16,7 @@ IT 서비스 기획(전방 밸류체인 DT · 모바일 전자계약 · AI 서�
   - 상단 `슬라이드 PDF` 메뉴에서 전체 포트폴리오 덱을 확인하고, 글 상세 페이지의 `슬라이드 PDF` 버튼으로 개별 글 PDF를 생성할 수 있습니다.
   - `assets/vendor/`에 포함된 로컬 번들(`html2canvas-pro`, `jspdf`)만 사용하므로 외부 CDN에 의존하지 않으며, 생성된 PDF 안에 웹 포트폴리오·개별 글 URL 링크 어노테이션이 포함됩니다.
 - **GitHub Pages 프로젝트 사이트(`/portfolio`) 하위 경로 자동 대응**: 템플릿 내 모든 리소스·페이지 경로에 `relative_url`을 적용하고, 포스트 본문 내 `/assets/`, `/posts/` 경로도 빌드시 자동 보정합니다.
+- **Google Analytics 4 유입/레퍼럴 · 행동 로그 추적 (`ga-init.js`)**: UTM, 외부 레퍼러(`android-app://` 포함), 인앱 브라우저 UA(카카오톡·인스타그램·스레드·링크드인·블라인드 등), 클릭 ID 기반 채널 판별 및 정독(`post_engaged_read`), 필터 전환(`portfolio_filter`), 슬라이드 PDF 저장(`slide_pdf_download`), 연락처 클릭(`contact_click`) 이벤트를 수집합니다.
 
 ---
 
@@ -50,7 +51,7 @@ IT 서비스 기획(전방 밸류체인 DT · 모바일 전자계약 · AI 서�
 ├── _layouts/          # 페이지 레이아웃 (default, home, archive, post, slides)
 └── assets/
     ├── css/           # main.css, slides.css
-    ├── js/            # posts-filter.js, slides.js
+    ├── js/            # posts-filter.js, slides.js, ga-init.js
     ├── vendor/        # html2canvas-pro.min.js, jspdf.umd.min.js
     └── images/        # 프로필, 파비콘 및 포스트별 이미지 (총 37개)
 ```
@@ -79,3 +80,11 @@ bundle exec jekyll build
 - **GitHub Pages 배포**:
   - `main` 브랜치에 푸시한 뒤 GitHub 저장소 `Settings → Pages`에서 배포 소스(브랜치 `main` / `/ (root)`)를 설정합니다.
   - [`_config.yml`](_config.yml)의 `url`과 `baseurl`은 로컬 서버(`/`)와 GitHub Pages(`/portfolio`) 양쪽에서 호환되도록 비워 두었으며, PDF 내보내기 시 삽입되는 웹 링크 기준 주소는 [`index.md`](index.md)의 `site_url`에서 관리합니다.
+
+---
+
+## Google Analytics 4 트래킹
+
+- **측정 ID 설정**: [`_config.yml`](_config.yml)의 `ga_measurement_id` (`G-RHYEFRK72Y`)에서 관리하며, `localhost` / `127.0.0.1` 환경에서는 GA4로 데이터를 전송하지 않습니다.
+- **유입 채널 & Dark Social 판별**: [`assets/js/ga-init.js`](assets/js/ga-init.js)가 SNS, 메신저, 인앱 브라우저 UA, 국내 커리어·IT 커뮤니티, AI 검색 유입을 자동 분류하고 `sessionStorage`/`localStorage`에 세션 및 최초 유입 귀속 정보를 보존합니다.
+- **디버그 모드**: 배포 URL에 `?ga_debug=1`을 붙여 접속하면 GA4 DebugView(`debug_mode: true`) 및 브라우저 콘솔(`[GA4]`) 로그를 확인할 수 있으며, 콘솔에서 `window.portfolioAnalytics.getAttribution()` / `getEventLog()`로 판별 결과를 즉시 점검할 수 있습니다.
