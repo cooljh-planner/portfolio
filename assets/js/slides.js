@@ -1721,6 +1721,15 @@
       var blob = pdf.output('blob');
       download(blob, state.fileName);
       var mb = (blob.size / 1048576).toFixed(1);
+      if (window.portfolioTrack) {
+        window.portfolioTrack('slide_pdf_download', {
+          pdf_scope: state.mode,
+          slide_count: N,
+          file_size_mb: Number(mb),
+          duration_sec: Math.round((Date.now() - t0) / 1000),
+          target_post: state.mode === 'post' ? String(state.deckTitle || '').slice(0, 100) : 'all'
+        });
+      }
       var msg = 'PDF 저장 완료: ' + state.fileName + ' (' + N + '쪽, ' + mb + 'MB, ' + Math.round((Date.now() - t0) / 1000) + '초).';
       msg += missingNote();
       if (state.warning) msg += ' ' + state.warning;
@@ -1836,6 +1845,13 @@
       ui.count.hidden = false;
       ui.save.disabled = false;
       ui.save.addEventListener('click', savePdf);
+      if (window.portfolioTrack) {
+        window.portfolioTrack('slide_pdf_open', {
+          pdf_scope: state.mode,
+          slide_count: N,
+          target_post: state.mode === 'post' ? String(state.deckTitle || '').slice(0, 100) : 'all'
+        });
+      }
       state.warning = checkWarning();
       var ready = state.warning
         ? '슬라이드 ' + N + '장을 만들었습니다. ' + state.warning
