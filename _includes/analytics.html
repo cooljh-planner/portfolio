@@ -17,11 +17,11 @@
       {%- assign ga_post_pinned = 'false' -%}
     {%- endif -%}
   {%- endif %}
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id | uri_escape }}"></script>
   <script src="{{ '/assets/js/ga-init.js' | relative_url }}"
           data-ga-id="{{ ga_id | escape }}"
           data-page-layout="{{ ga_layout | escape }}"{% if ga_post_cat != '' %}
           data-post-category="{{ ga_post_cat | escape }}"{% endif %}{% if ga_post_title != '' %}
           data-post-title="{{ ga_post_title | escape }}"{% endif %}{% if ga_post_pinned != '' %}
           data-post-pinned="{{ ga_post_pinned }}"{% endif %}></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id | uri_escape }}"></script>
 {%- endif -%}

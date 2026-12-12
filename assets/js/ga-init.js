@@ -645,7 +645,16 @@
       window.console.debug('[GA4]', eventName, payload);
     }
     if (isProd && gaId && typeof window.gtag === 'function') {
-      window.gtag('event', eventName, payload);
+      var gaPayload = {};
+      for (k in payload) {
+        if (Object.prototype.hasOwnProperty.call(payload, k)) {
+          gaPayload[k] = payload[k];
+        }
+      }
+      if (debugEnabled) {
+        gaPayload.debug_mode = true;
+      }
+      window.gtag('event', eventName, gaPayload);
     }
   }
 
@@ -692,12 +701,19 @@
   };
 
   /* ---------------------------------------------------------------- 5. GA4 초기화 및 초기 이벤트 발송 */
+  if (!isProd && gaId) {
+    window['ga-disable-' + gaId] = true;
+  }
+
   if (isProd && gaId) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     var configOpts = { send_page_view: false };
-    if (debugEnabled) configOpts.debug_mode = true;
+    if (debugEnabled) {
+      configOpts.debug_mode = true;
+      window.gtag('set', { debug_mode: true });
+    }
     window.gtag('config', gaId, configOpts);
     window.gtag('set', 'user_properties', {
       first_touch_channel: firstTouch.channel,
