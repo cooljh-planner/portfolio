@@ -708,18 +708,22 @@
   if (isProd && gaId) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    var configOpts = { send_page_view: false };
+    var globalSet = { send_page_view: false };
     if (debugEnabled) {
-      configOpts.debug_mode = true;
-      window.gtag('set', { debug_mode: true });
+      globalSet.debug_mode = true;
     }
-    window.gtag('config', gaId, configOpts);
+    window.gtag('set', globalSet);
     window.gtag('set', 'user_properties', {
       first_touch_channel: firstTouch.channel,
       first_touch_source: firstTouch.source,
       latest_in_app_browser: sessionAttribution.in_app_browser
     });
+    window.gtag('js', new Date());
+    var configOpts = { send_page_view: false };
+    if (debugEnabled) {
+      configOpts.debug_mode = true;
+    }
+    window.gtag('config', gaId, configOpts);
   }
 
   var pageViewParams = {
